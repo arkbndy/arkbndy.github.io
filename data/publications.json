@@ -163,6 +163,9 @@
       "year": 2024,
       "doi": "10.1021/acs.chemmater.4c00427",
       "arxiv": "2407.17775",
+      "selected": true,
+      "summary": "Chiral crystals have no improper symmetries, which makes them a natural home for the Berry-curvature dipole. Enantiomers carry dipoles of equal magnitude and opposite sign, so the handedness of the crystal sets the sign of the nonlinear Hall response. Worked out for NbSi₂, tellurium, HgS and CoSi.",
+      "confirmed": "Confirmed by experiment — ACS Nano (2026) and Nature Physics 21, 1920 (2025)",
       "tags": [
         "geometry"
       ],

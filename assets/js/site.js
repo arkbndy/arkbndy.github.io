@@ -72,6 +72,7 @@
     if (p.role) out += '<span class="tag tag--role">' + esc(p.role) + '</span>';
     if (p.award) out += '<span class="tag tag--award">' + esc(p.award) + '</span>';
     if (p.note) out += '<span class="tag tag--note">' + esc(p.note) + '</span>';
+    if (p.confirmed) out += '<span class="tag tag--confirmed">' + esc(p.confirmed) + '</span>';
     return out;
   }
 
@@ -144,7 +145,9 @@
         (p.summary ? '<p class="why">' + esc(p.summary) + '</p>' : '') +
         '<p class="meta">' + (label ? '<span class="pill">' + esc(label) + '</span>' : '') +
         venue(p) + (p.role ? ' &middot; ' + esc(p.role) : '') + (p.award ? ' &middot; ' + esc(p.award) : '') +
-        '</p></article>';
+        '</p>' +
+        (p.confirmed ? '<p class="confirmed-line">' + esc(p.confirmed) + '</p>' : '') +
+        '</article>';
     }).join('');
   }
 

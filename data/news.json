@@ -5,6 +5,11 @@
     "link": "https://sscu50.in/"
   },
   {
+    "date": "2026-11",
+    "text": "<strong>Prediction confirmed by experiment.</strong> Lee <em>et al.</em> report in <strong>ACS Nano</strong> the direct observation of a chirality-dependent Berry curvature dipole in trigonal tellurium: left- and right-handed crystals give nonlinear Hall signals of opposite sign, measured in a cross-axial geometry. This is the effect predicted in <a href=\"https://doi.org/10.1021/acs.chemmater.4c00427\" target=\"_blank\" rel=\"noopener\"><em>Chirality-tunable non-linear Hall effect</em></a>, <em>Chem. Mater.</em> <strong>36</strong>, 8602 (2024).",
+    "link": "https://doi.org/10.1021/acsnano.6c10070"
+  },
+  {
     "date": "2026-08",
     "text": "<em>Refraction-induced transverse charge transport</em> published in <strong>Physical Review B</strong> and highlighted as an <strong>Editors' Suggestion</strong>.",
     "link": "https://doi.org/10.1103/kvjt-nb7q"
@@ -31,6 +36,11 @@
     "date": "2026-01",
     "text": "Work on octahedral tilt coupling and spin–orbit reconstruction at oxide interfaces published in <strong>Nature Communications</strong>.",
     "link": "https://doi.org/10.1038/s41467-025-67042-7"
+  },
+  {
+    "date": "2025-11",
+    "text": "<strong>Prediction confirmed by experiment.</strong> Nomoto <em>et al.</em> observe the nonlinear chiral thermoelectric Hall effect in tellurium in <strong>Nature Physics</strong> &mdash; a transverse voltage from a temperature gradient crossed with an electric field, whose sign reverses with the handedness of the crystal, citing our <a href=\"https://doi.org/10.1021/acs.chemmater.4c00427\" target=\"_blank\" rel=\"noopener\">chirality-tunable nonlinear Hall</a> prediction.",
+    "link": "https://doi.org/10.1038/s41567-025-03073-7"
   },
   {
     "date": "2025-11",

@@ -363,6 +363,28 @@ em { font-style: italic; }
   text-transform: uppercase; color: var(--accent); margin-bottom: var(--s2);
 }
 .pillar .subtheme p { font-size: .93rem; }
+.pillar .confirmed {
+  margin: var(--s4) 0; padding: var(--s3) var(--s4);
+  border: 1px solid var(--accent-line); border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--accent-soft);
+}
+.pillar .confirmed .label {
+  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s2);
+}
+.pillar .confirmed .label svg { width: 15px; height: 15px; flex: none; }
+.pillar .confirmed p { font-size: .93rem; margin: 0 0 var(--s2); }
+.pillar .confirmed ul { list-style: none; padding: 0; margin: 0 0 var(--s2); display: grid; gap: var(--s2); }
+.pillar .confirmed li { font-size: .91rem; line-height: 1.6; }
+.pillar .confirmed li a { font-weight: 600; }
+.pillar .confirmed li .venue {
+  display: block; font-size: .85rem; color: var(--ink-2); margin-top: .15rem;
+}
+.pillar .confirmed .origin {
+  margin: 0; padding-top: var(--s2); border-top: 1px solid var(--accent-line);
+  font-size: .85rem; color: var(--ink-2);
+}
 .pillar .subgroups { display: grid; gap: var(--s3); margin: var(--s4) 0; }
 .pillar .subgroups h3.sg {
   font-family: var(--sans); font-size: .77rem; font-weight: 700; letter-spacing: .13em;
@@ -455,6 +477,10 @@ em { font-style: italic; }
   font-size: .74rem; font-weight: 650; letter-spacing: .05em; text-transform: uppercase;
   color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: .1rem .4rem; margin-right: .4rem;
 }
+.selected-item .confirmed-line {
+  margin: var(--s2) 0 0; padding-left: .8rem; border-left: 2px solid var(--accent);
+  font-size: .86rem; color: var(--accent); font-weight: 600;
+}
 
 /* ---------- Publications ------------------------------------------------ */
 .pubtools { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-bottom: var(--s4); }
@@ -504,6 +530,10 @@ a.tag:hover { border-color: var(--accent-line); color: var(--accent); background
 .tag--role { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
 .tag--award { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 30%, transparent); }
 .tag--note { background: var(--paper-2); }
+.tag--confirmed {
+  background: var(--accent); color: var(--surface); border-color: var(--accent);
+  font-weight: 700; letter-spacing: .03em;
+}
 .empty { padding: var(--s6) 0; text-align: center; color: var(--muted); }
 
 /* ---------- News timeline ----------------------------------------------- */

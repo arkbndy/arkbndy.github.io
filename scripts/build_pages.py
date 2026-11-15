@@ -506,6 +506,10 @@ FIG_ORBITAL_SE = """<svg viewBox="0 0 360 240" role="img" aria-label="Left: a d 
 CARD_FIGS = {"geometry": FIG_GEOMETRY, "kagome": FIG_KAGOME, "topology": FIG_TOPOLOGY,
              "magnetism": FIG_ORBITAL_SE, "materials": FIG_MATERIALS}
 
+ICON_CHECK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/></svg>')
+
 # ---- counts, computed from data/publications.json so nothing is typed twice ----
 _DATA = json.loads((ROOT / "data" / "publications.json").read_text(encoding="utf-8"))
 _PILLAR_KEYS = ["geometry", "kagome", "topology", "magnetism", "materials"]
@@ -786,9 +790,34 @@ DETAIL = [
      <p>My own contribution has been the step from model Hamiltonians to specific materials, and the
      search for handles that change the geometry itself instead of the band filling: an electric field,
      strain, structural chirality, the choice of molecular building block.</p>""",
+   confirmed=dict(
+     label="Prediction confirmed by experiment",
+     body="""<p>In 2024 we proposed chiral crystals as a natural setting for the Berry-curvature
+       dipole, and showed that because two enantiomers are related by an improper operation their
+       dipoles are equal in magnitude and opposite in sign &mdash; so the handedness of the crystal,
+       not the band filling, sets the sign of the nonlinear Hall response. Trigonal tellurium was one
+       of the four materials worked out in detail. Two independent experiments have now measured a
+       chirality-reversing nonlinear response in Te.</p>""",
+     refs=[
+       ("https://doi.org/10.1021/acsnano.6c10070",
+        "Direct observation of chirality-dependent Berry curvature dipole via cross-axial nonlinear Hall effect in trigonal Te",
+        "Lee <em>et al.</em>, <em>ACS Nano</em> (2026). Left- and right-handed Te devices give transverse "
+        "second-harmonic signals of opposite sign. The response is largest in the cross-axial geometry, "
+        "which in-plane measurements miss, and is traced to a hedgehog-like Berry-curvature texture near "
+        "the <em>H</em> points."),
+       ("https://doi.org/10.1038/s41567-025-03073-7",
+        "Observation of the nonlinear chiral thermoelectric Hall effect in tellurium",
+        "Nomoto <em>et al.</em>, <em>Nature Physics</em> <strong>21</strong>, 1920 (2025). The "
+        "thermoelectric counterpart: a temperature gradient crossed with an electric field produces a "
+        "transverse voltage at room temperature, and its sign follows the handedness of the crystal."),
+     ],
+     origin="Both cite the prediction &mdash; N. B. Joseph, A. Bandyopadhyay and A. Narayan, "
+            "<em>Chirality-tunable non-linear Hall effect</em>, "
+            "<a href=\"https://doi.org/10.1021/acs.chemmater.4c00427\" target=\"_blank\" rel=\"noopener\">"
+            "<em>Chemistry of Materials</em> <strong>36</strong>, 8602 (2024)</a>."),
    highlights=[
      "In gated silicene, germanene and stanene the Berry-curvature dipole can be reversed in sign and changed in magnitude, turning a quantum-geometric quantity into something a device can set",
-     "Strain does the same in layered phosphorene, and structural chirality gives an independent handle in tellurium-based systems",
+     "Strain does the same in layered phosphorene, and structural chirality gives an independent handle in tellurium-based systems &mdash; a prediction two experiments have since confirmed",
      "Not every transverse response is geometric &mdash; refraction of carriers at an internal interface produces one with no Berry curvature at all",
      "Current work extends this to metal&ndash;organic frameworks, where the linker sets the lattice geometry, and to the field-tunable quantum metric in few-layer phosphorene",
    ],
@@ -805,9 +834,11 @@ DETAIL = [
                "<a href=\"#kagome\">kagome and flat-band physics</a> runs through the band touchings: "
                "the quadratic contact between a line-graph flat band and its neighbour is exactly the kind "
                "of near-degeneracy where Berry curvature and the quantum metric become large.",
-   expt="With the Fudan group, band-structure input and Berry-phase analysis for quantum-oscillation "
-        "measurements on tellurium nanowires; the oxide-heterostructure prediction is written so that a "
-        "second-harmonic transport measurement can test it directly."),
+   expt="Predictions here are written to be measured, and the chirality-tunable nonlinear Hall effect in "
+        "tellurium has now been confirmed by two independent groups (see above). With the Fudan group, "
+        "band-structure input and Berry-phase analysis for quantum-oscillation measurements on tellurium "
+        "nanowires; the oxide-heterostructure prediction is written so that a second-harmonic transport "
+        "measurement can test it directly."),
 
  dict(key="kagome", n="02",
    title="Kagome, flat bands &amp; line-graph physics",
@@ -1046,6 +1077,23 @@ def pillar_sections(keys):
           </ul>
         </div>""" % (sb["title"], sb["body"], sub_hl)
 
+        conf = ""
+        if d.get("confirmed"):
+            cf = d["confirmed"]
+            cf_refs = "\n".join(
+                '            <li><a href="%s" target="_blank" rel="noopener">%s</a>'
+                '<span class="venue">%s</span></li>' % (url, title, venue)
+                for url, title, venue in cf["refs"])
+            conf = """
+        <aside class="confirmed">
+          <p class="label">%s%s</p>
+          %s
+          <ul>
+%s
+          </ul>
+          <p class="origin">%s</p>
+        </aside>""" % (ICON_CHECK, cf["label"], cf["body"], cf_refs, cf["origin"])
+
         groups = ""
         if d.get("subgroups"):
             rows = "\n".join(
@@ -1062,7 +1110,7 @@ def pillar_sections(keys):
         <p class="pillar-count">%(count)s</p>
         <p class="question">%(question)s</p>
         <p class="thesis">%(thesis)s</p>
-        %(body)s%(sub)s%(groups)s
+        %(body)s%(conf)s%(sub)s%(groups)s
         <ul class="highlights">
 %(hl)s
         </ul>
@@ -1083,7 +1131,7 @@ def pillar_sections(keys):
       </div>
     </article>""" % dict(key=d["key"], n=d["n"], title=d["title"], thesis=d["thesis"],
                          question=d["question"], count=count_line(d["key"]), body=d["body"],
-                         sub=sub, groups=groups, hl=hl, pp=pp, figs=figs,
+                         sub=sub, conf=conf, groups=groups, hl=hl, pp=pp, figs=figs,
                          methods=d["methods"], expt=d["expt"], connections=d["connections"]))
     return "\n".join(out)
 
