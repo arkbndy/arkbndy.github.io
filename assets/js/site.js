@@ -132,7 +132,7 @@
       '<div><b>' + pr.length + '</b><span>peer-reviewed publications</span></div>' +
       '<div><b>' + lead + '</b><span>as first or joint-first author</span></div>' +
       '<div><b>' + corr + '</b><span>as corresponding author</span></div>' +
-      '<div><b>' + d.preprints.length + '</b><span>manuscripts under review or in preparation</span></div>';
+      '<div><b>' + d.preprints.length + '</b><span>preprints and manuscripts under review</span></div>';
   }
 
   function renderSelected(items, pillars) {
