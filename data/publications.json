@@ -691,6 +691,19 @@
   ],
   "preprints": [
     {
+      "id": "crispino2026mosaic",
+      "title": "Geometrically induced heavy fermions in a kagome-derived mosaic lattice",
+      "authors": "Matteo Crispino, Ludovica Zullo, Arka Bandyopadhyay, Federico Mazzola, Domenico Di Sante, Giorgio Sangiovanni, Niklas Witt",
+      "journal": "arXiv preprint",
+      "year": 2026,
+      "arxiv": "2612.41006",
+      "tags": [
+        "kagome",
+        "magnetism"
+      ],
+      "primary": "kagome"
+    },
+    {
       "id": "bandyopadhyay2026physrep",
       "title": "First-principles quantum geometry and materials design: from wave-function descriptors to functional quantum materials",
       "authors": "Arka Bandyopadhyay, Deep Mondal, Debnarayan Jana",

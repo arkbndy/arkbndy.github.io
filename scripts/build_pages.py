@@ -516,26 +516,31 @@ _PILLAR_KEYS = ["geometry", "kagome", "topology", "magnetism", "materials"]
 
 
 def _tally(key):
-    """(primary papers, cross-listed papers, under review, in preparation)."""
+    """(primary papers, cross-listed papers, under review, in preparation, posted preprints)."""
     prim = sum(1 for x in _DATA["peer_reviewed"] if x.get("primary") == key)
     cross = sum(1 for x in _DATA["peer_reviewed"]
                 if key in x.get("tags", []) and x.get("primary") != key)
-    ur = prep = 0
+    ur = prep = pre = 0
     for x in _DATA["preprints"]:
         if x.get("primary") != key:
             continue
-        if str(x.get("journal", "")).lower().startswith("under review"):
+        journal = str(x.get("journal", "")).lower()
+        if journal.startswith("under review"):
             ur += 1
+        elif journal.startswith("arxiv") or journal.startswith("preprint"):
+            pre += 1
         else:
             prep += 1
-    return prim, cross, ur, prep
+    return prim, cross, ur, prep, pre
 
 
 def count_line(key):
-    prim, cross, ur, prep = _tally(key)
+    prim, cross, ur, prep, pre = _tally(key)
     bits = ["%d paper%s" % (prim, "" if prim == 1 else "s")]
     if cross:
         bits.append("%d cross-listed" % cross)
+    if pre:
+        bits.append("%d preprint%s" % (pre, "" if pre == 1 else "s"))
     if ur:
         bits.append("%d under review" % ur)
     if prep:
@@ -863,6 +868,7 @@ DETAIL = [
      "Line-graph origin of the flat bands in coupled kagome lattices, and the condition on interlayer coupling for the separated band to stay topologically non-trivial",
      "Exact real-space decimation gives analytic conditions for flat bands in decorated lattices, evaluated at the flat-band energy",
      "With W&uuml;rzburg experimental groups, a minimal two-dimensional multi-orbital kagome model realised in a grown system and tested by photoemission (manuscript in preparation)",
+     "In the kagome-derived mosaic lattice Cs<sub>3</sub>V<sub>9</sub>Te<sub>13</sub>, the geometry itself restricts interorbital hybridisation and singles out one V-3<em>d</em> orbital for strong mass renormalisation &mdash; lattice geometry as a route to orbital-selective correlations, and a <em>d</em>-electron heavy-fermion material",
      "Correlated methods, dynamical mean-field theory and the functional renormalisation group, are being applied to flat-band and kagome problems",
    ],
    papers=[
@@ -1384,10 +1390,11 @@ PUBLICATIONS = """
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Not yet refereed</p>
-      <h2>Manuscripts under review and in preparation</h2>
+      <h2>Preprints and manuscripts under review</h2>
       <p>Listed separately, and clearly labelled, so that the refereed record above stands on its own.
         Where a journal is named, the manuscript is currently under consideration there &mdash; not
-        accepted. Manuscripts still in preparation are marked as such.</p>
+        accepted. Manuscripts still in preparation, and preprints posted to arXiv while a submission is
+        settled, are marked as such.</p>
     </div>
     <div id="preprint-list"></div>
     <noscript>
@@ -1531,7 +1538,7 @@ CV = """
 
     <div class="cv-block">
       <h2>Invited talks &amp; academic visits</h2>
-      <div class="cv-entry"><div><span class="what">Invited Talk, <a href="https://sscu50.in/" target="_blank" rel="noopener">SSCU-50</a> <span class="flag">upcoming</span></span><br><span class="where">Emergent materials for energy and photonics &mdash; fifty years of the Solid State and Structural Chemistry Unit, Indian Institute of Science, Bengaluru</span></div><div class="when">Dec 2026</div></div>
+      <div class="cv-entry"><div><span class="what">Invited Talk, <a href="https://sscu50.in/" target="_blank" rel="noopener">SSCU-50</a></span><br><span class="where">Emergent materials for energy and photonics &mdash; fifty years of the Solid State and Structural Chemistry Unit, Indian Institute of Science, Bengaluru</span></div><div class="when">Dec 2026</div></div>
       <div class="cv-entry"><div><span class="what">Invited Talk &mdash; PDPAS 2026</span><br><span class="where">&ldquo;Ghost Particles &amp; a Telescope Made of Ice&rdquo; &mdash; the 2026 Nobel Prize in Physics and the story of the neutrino</span></div><div class="when">Nov 2026</div><p class="detail">Presentation and Discussion on Pure and Applied Sciences, organised by BASIS with Bhatter College Dantan (Autonomous), partner colleges in West Bengal and the Indian Photobiology Society, Kolkata.</p></div>
       <div class="cv-entry"><div><span class="what">Departmental Seminar</span><br><span class="where">Solid State and Structural Chemistry Unit, Indian Institute of Science, Bengaluru</span></div><div class="when">Jan 2026</div></div>
       <div class="cv-entry"><div><span class="what">Departmental Seminar</span><br><span class="where">Theoretical Sciences Unit, JNCASR, Bengaluru</span></div><div class="when">Jan 2026</div></div>

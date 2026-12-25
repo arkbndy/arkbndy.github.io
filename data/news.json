@@ -1,7 +1,12 @@
 [
   {
     "date": "2026-12",
-    "text": "<strong>Upcoming:</strong> invited talk at <strong>SSCU-50</strong>, IISc Bengaluru (13–16 December), in the session on Emergent Materials for Energy and Photonics — the conference marking fifty years of the Solid State and Structural Chemistry Unit.",
+    "text": "<em>Geometrically induced heavy fermions in a kagome-derived mosaic lattice</em> posted on <strong>arXiv</strong>. Density-functional theory with slave-spin mean-field calculations shows that in Cs<sub>3</sub>V<sub>9</sub>Te<sub>13</sub> the mosaic-lattice geometry restricts interorbital hybridisation and drives a single V-3<em>d</em> orbital into strongly renormalised quasiparticles, while the others stay itinerant &mdash; a <em>d</em>-electron heavy-fermion material.",
+    "link": "https://arxiv.org/abs/2612.41006"
+  },
+  {
+    "date": "2026-12",
+    "text": "Invited talk at <strong>SSCU-50</strong>, IISc Bengaluru (13&ndash;16 December), in the session on Emergent Materials for Energy and Photonics &mdash; the conference marking fifty years of the Solid State and Structural Chemistry Unit.",
     "link": "https://sscu50.in/"
   },
   {
