@@ -92,7 +92,7 @@
   var newsEl = document.querySelector('[data-news]');
   if (newsEl) {
     var limit = parseInt(newsEl.getAttribute('data-news') || '0', 10);
-    fetch('data/news.json').then(function (r) { return r.json(); }).then(function (items) {
+    fetch('data/news.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (items) {
       var list = limit > 0 ? items.slice(0, limit) : items;
       newsEl.innerHTML = list.map(function (n) {
         var body = n.link
@@ -111,7 +111,7 @@
   var recEl = document.getElementById('record');
 
   if (selEl || pubEl || preEl || recEl) {
-    fetch('data/publications.json').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('data/publications.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       if (recEl) renderRecord(d);
       if (selEl) renderSelected(d.peer_reviewed.filter(function (p) { return p.selected; }), d.pillars);
       if (preEl) renderPreprints(d.preprints);
